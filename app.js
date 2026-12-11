@@ -159,9 +159,10 @@ function fetchWithTimeout(url, timeoutMs) {
 function fetchPageHtml(url, onStatus) {
   var attempts = [
     { label: 'Connecting to the website directly…', target: url },
-    { label: 'Direct connection blocked — trying backup route 1 of 3…', target: 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url) },
-    { label: 'Trying backup route 2 of 3…', target: 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url) },
-    { label: 'Trying backup route 3 of 3…', target: 'https://corsproxy.io/?url=' + encodeURIComponent(url) }
+    { label: 'Direct connection blocked — trying backup route 1 of 4…', target: 'https://corsproxy.link/?url=' + encodeURIComponent(url) },
+    { label: 'Trying backup route 2 of 4…', target: 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url) },
+    { label: 'Trying backup route 3 of 4…', target: 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url) },
+    { label: 'Trying backup route 4 of 4…', target: 'https://corsproxy.io/?url=' + encodeURIComponent(url) }
   ];
   var startedAt = Date.now();
 
