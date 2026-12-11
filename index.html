@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Audit Tool — Free On-Page SEO Checker</title>
+  <meta name="description" content="Analyze any website's on-page SEO in seconds: title, meta description, headings, images, links, structured data and more, with a clear score and recommendations.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="SEO Audit Tool home">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>SEO Audit Tool</span>
+      </a>
+      <nav class="header-nav" aria-label="Page sections">
+        <a href="#audit">Audit</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#checks">Checks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Check your website's on-page SEO in seconds</h1>
+        <p class="hero-sub">Enter a URL and get a clear score with 22 checks across titles, headings, images, links, technical setup and social tags — plus a concrete fix for every issue found.</p>
+      </div>
+    </section>
+
+    <section class="container" id="audit">
+      <div class="card audit-card">
+        <div class="tabs" role="tablist" aria-label="Audit mode">
+          <button type="button" class="tab is-active" id="tab-url" role="tab" aria-selected="true" aria-controls="panel-url">Analyze a URL</button>
+          <button type="button" class="tab" id="tab-paste" role="tab" aria-selected="false" aria-controls="panel-paste">Paste HTML</button>
+        </div>
+
+        <div id="panel-url" role="tabpanel" aria-labelledby="tab-url">
+          <form id="url-form" novalidate>
+            <label class="field-label" for="url-input">Website URL</label>
+            <div class="url-row">
+              <input type="url" id="url-input" name="url" placeholder="https://example.com" autocomplete="url" spellcheck="false" required>
+              <button type="submit" class="btn btn-primary" id="analyze-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                Analyze
+              </button>
+            </div>
+          </form>
+          <div class="samples">
+            <span class="samples-label">Try a sample:</span>
+            <button type="button" class="chip sample-btn" data-url="https://example.com">example.com</button>
+            <button type="button" class="chip sample-btn" data-url="https://www.wikipedia.org">wikipedia.org</button>
+            <button type="button" class="chip sample-btn" data-url="https://developer.mozilla.org">developer.mozilla.org</button>
+          </div>
+          <div class="history" id="history" hidden>
+            <span class="samples-label">Recent audits:</span>
+            <span id="history-list"></span>
+            <button type="button" class="history-clear" id="history-clear">Clear</button>
+          </div>
+        </div>
+
+        <div id="panel-paste" role="tabpanel" aria-labelledby="tab-paste" hidden>
+          <form id="paste-form" novalidate>
+            <label class="field-label" for="html-input">Page HTML source</label>
+            <textarea id="html-input" rows="9" placeholder="Paste the full HTML source of the page here (view-source: in your browser, then copy all)…" spellcheck="false" required></textarea>
+            <label class="field-label" for="base-url-input">Page URL <span class="optional">(optional — helps classify internal/external links)</span></label>
+            <input type="url" id="base-url-input" placeholder="https://example.com/page" autocomplete="url" spellcheck="false">
+            <button type="submit" class="btn btn-primary" id="paste-analyze-btn">Analyze HTML</button>
+          </form>
+        </div>
+
+        <div class="status" id="status" role="status" aria-live="polite" hidden>
+          <span class="spinner" id="status-spinner" aria-hidden="true"></span>
+          <span id="status-text"></span>
+        </div>
+        <div class="error-box" id="error-box" role="alert" hidden></div>
+      </div>
+    </section>
+
+    <section class="container" id="results" hidden aria-label="Audit results">
+      <div class="card summary-card">
+        <div class="summary-main">
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 120 120" role="img" aria-label="Overall SEO score">
+              <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-value" id="ring-value" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="score-center">
+              <span class="score-number" id="score-number">0</span>
+              <span class="score-max">/ 100</span>
+            </div>
+          </div>
+          <div class="summary-text">
+            <h2 id="result-title">Audit results</h2>
+            <p class="result-url" id="result-url"></p>
+            <p class="grade-line">Grade: <strong id="grade">—</strong> · <span id="grade-note"></span></p>
+            <div class="counts">
+              <span class="count count-pass"><span id="count-pass">0</span> passed</span>
+              <span class="count count-warn"><span id="count-warn">0</span> warnings</span>
+              <span class="count count-fail"><span id="count-fail">0</span> issues</span>
+            </div>
+          </div>
+        </div>
+        <div class="category-bars" id="category-bars" aria-label="Score by category"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="copy-btn">Copy report</button>
+          <button type="button" class="btn btn-secondary" id="download-btn">Download .txt</button>
+          <button type="button" class="btn btn-secondary" id="print-btn">Print</button>
+          <button type="button" class="btn btn-ghost" id="new-audit-btn">New audit</button>
+        </div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter checks">
+        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="pass" aria-pressed="false">Passed</button>
+        <button type="button" class="filter-btn" data-filter="warn" aria-pressed="false">Warnings</button>
+        <button type="button" class="filter-btn" data-filter="fail" aria-pressed="false">Issues</button>
+      </div>
+
+      <div id="checks-container"></div>
+    </section>
+
+    <section class="container info-section" id="how-it-works">
+      <h2>How it works</h2>
+      <div class="info-grid">
+        <article class="card info-card">
+          <h3>1. Enter a URL</h3>
+          <p>The tool fetches the page's HTML directly in your browser. If the site blocks cross-origin requests, it automatically retries through public CORS proxies.</p>
+        </article>
+        <article class="card info-card">
+          <h3>2. 22 checks run locally</h3>
+          <p>The HTML is parsed on your device and checked for titles, meta tags, headings, content, images, links, structured data and social tags. Nothing is uploaded to a server.</p>
+        </article>
+        <article class="card info-card">
+          <h3>3. Get a score and fixes</h3>
+          <p>Each check is weighted by importance. You get an overall score, a grade, category breakdowns and a specific recommendation for every warning or issue.</p>
+        </article>
+      </div>
+      <p class="info-note">If a site cannot be fetched at all, switch to <strong>Paste HTML</strong> mode: open <code>view-source:</code> for the page in your browser, copy the source, and paste it here for the same full audit.</p>
+    </section>
+
+    <section class="container info-section" id="checks">
+      <h2>What gets checked</h2>
+      <div class="info-grid">
+        <article class="card info-card">
+          <h3>Basic SEO</h3>
+          <p>HTTPS, title tag and length, meta description and length, canonical URL, robots directives, viewport, charset, language and favicon.</p>
+        </article>
+        <article class="card info-card">
+          <h3>Content</h3>
+          <p>Exactly one H1, logical heading structure, readable word count and semantic HTML landmarks.</p>
+        </article>
+        <article class="card info-card">
+          <h3>Images &amp; Links</h3>
+          <p>Image alt-text coverage, internal and external links, and links with empty anchor text.</p>
+        </article>
+        <article class="card info-card">
+          <h3>Technical &amp; Social</h3>
+          <p>HTML size, fetch time, JSON-LD structured data, Open Graph tags and Twitter Card tags.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>SEO Audit Tool — built by <strong>Abdul Hanan</strong>, Computer Science student at the University of Okara.</p>
+      <p class="footer-note">Runs entirely in your browser. Audits are stored only in your browser's local history.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
